@@ -1,0 +1,37 @@
+import * as tk from "jsr:@es-toolkit/es-toolkit";
+import { exists } from "jsr:@std/fs/exists";
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Config ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+const PROD = Deno.args.some((arg) => arg === "prod");
+const inputFile = PROD ? "input.txt" : "input-test.txt";
+console.log(`Using ${inputFile} (${PROD ? "PROD" : "TEST"})`);
+
+console.debug = (...args: any[]) => PROD ? null : console.log(...args);
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Setup ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if (!await exists(inputFile)) {
+    console.error(`Where the fuck is ${inputFile}???`);
+    Deno.exit(1);
+}
+
+const input = await Deno.readTextFile(inputFile);
+const inputLines = input.trim().split(/\r?\n/g).map((l) => l.trim());
+console.log(`Input lines: ${inputLines.length}`);
+
+console.time("time");
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Here be Dragons ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+const counts = inputLines.reduce((map, l) => map.set(+l, (map.get(+l) || 0) + 1), new Map());
+const sorted = [...counts].sort((a,b) => b[1]-a[1]);
+
+const top = 3;
+
+// 1.1
+const multTop = sorted.slice(0,top).reduce((mult, a) => mult * a[0], 1);
+console.dir(multTop);
+
+// 1.2
+const multMin = sorted.slice(-top).reduce((mult, a) => mult * a[0], 1);
+console.dir(multMin)
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Here were Dragons ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+console.timeEnd("time");
