@@ -1,0 +1,12 @@
+### Deno ###
+/.idea/
+
+**/node_modules
+
+.env
+*.orig
+*.pyc
+*.swp
+
+**/*/input.txt
+**/2020/*-input.txt
