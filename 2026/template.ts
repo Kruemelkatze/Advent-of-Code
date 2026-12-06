@@ -3,6 +3,7 @@ import { exists } from "jsr:@std/fs/exists";
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Config ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 const PROD = Deno.args.some((arg) => arg === "prod");
+const TWO = Deno.args.some((arg) => arg === "two");
 const inputFile = PROD ? "input.txt" : "input-test.txt";
 console.log(`Using ${inputFile} (${PROD ? "PROD" : "TEST"})`);
 
